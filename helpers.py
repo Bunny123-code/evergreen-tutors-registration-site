@@ -1,6 +1,7 @@
 from flask import g, request, redirect, session, url_for
 from functools import wraps
 import sqlite3, uuid, os
+from werkzeug.security import generate_password_hash
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
@@ -84,7 +85,14 @@ def init_db():
     """)
 
     db.commit()
-    
+
+    # Create the first admin from ADMIN_USERNAME / ADMIN_PASSWORD if there are none yet
+    username = os.environ.get("ADMIN_USERNAME")
+    password = os.environ.get("ADMIN_PASSWORD")
+    if username and password and not db.execute("SELECT 1 FROM admins LIMIT 1").fetchone():
+        db.execute("INSERT INTO admins (username, hash) VALUES (?, ?)", (username, generate_password_hash(password)))
+        db.commit()
+
     db.close()
 
 
