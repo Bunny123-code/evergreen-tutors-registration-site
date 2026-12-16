@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+    Student List
+{% endblock %}
+
+
+
+{% block page_pretitle %}
+    Overview
+{% endblock %}
+
+{% block page_title %}
+    Dashboard
+{% endblock %}
+
+
+{% block navbtn %}
+{% endblock %}
+
+
+{% block main %}
+    
+    {{ display_message() }}
+
+    
+    <div class="container-xl">
+
+        <!-- SEARCH BAR START -->
+        <form method="get" id="search-form" class="mb-3 pt-4 mx-auto">
+            <div class="input-icon">
+                <span class="input-icon-addon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+                </span>
+
+                <input id="search-input" class="form-control form-control-lg shadow-sm" type="search" placeholder="Search students..." autocomplete="off">
+            </div>
+        </form>
+        <!-- SEARCH BAR END -->
+
+        <!-- STUDENT CARDS -->
+        <h1 class="mb-5 pt-4 text-center">Registered Students</h1>
+
+        <div class="row row-cards">
+
+            {% if students %}
+                {% for student in students %}
+                <!-- CARD START -->
+                    <div class="col-12">
+
+                        <div class="card student-card">
+
+                            <div class="card-body mb-3">
+                                <div class="d-flex flex-row align-items-center mb-5 gap-4">
+                                    <span class="avatar avatar-xl mb-3" style="background-image: url({{ url_for('get_uploaded_file', filename=student.photo_filename) }})"></span>
+                                    <h1 class="card-title searchable-content">{{ student.name }}</h1>
+                                </div>
+
+                                <div class="datagrid datagrid-responsive datagrid-cols-2 container">
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Father Name</div>
+                                        <div class="datagrid-content searchable-content">{{ student.father_name }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Caste</div>
+                                        <div class="datagrid-content searchable-content">{{ student.caste }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">CNIC</div>
+                                        <div class="datagrid-content searchable-content">{{ student.cnic_number }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Address</div>
+                                        <div class="datagrid-content searchable-content">{{ student.address }}</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                <!-- CARD END -->
+                {% endfor %}
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{% block scripts %}
+    <script>
+
+        // Handle search
+        const searchInput = document.getElementById("search-input");
+        
+        searchInput.addEventListener("input", (event) => {
+
+            const query = event.target.value.trim().toLowerCase();
+
+            const studentCards = document.querySelectorAll(".student-card");
+
+            
+
+            for (let card of studentCards){
+                const contents = card.querySelectorAll(".searchable-content");
+
+                let isMatch = false;
+                
+                for (let item of contents){
+
+                    if (item.textContent.trim().toLowerCase().includes(query)){
+                        isMatch = true;
+                        break;
+                    }
+                }   
+
+
+                if (isMatch){
+                    card.classList.remove("d-none");
+                }
+                else {
+                    card.classList.add("d-none");
+                }
+
+
+            }
+
+        });
+    </script>
+{% endblock %}

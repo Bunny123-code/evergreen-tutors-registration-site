@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+	Generate Link
+{% endblock %}
+
+{% block page_pretitle %}
+	ADMIN
+{% endblock %}
+
+{% block page_title %}
+	GENERATE LINK
+{% endblock %}
+
+{% block navbtn %}
+	<a href="{{ url_for('index') }}" class="btn btn-primary">
+		Go to Dashboard
+	</a>
+{% endblock %}
+
+
+
+{% block main %}
+	
+	{{ display_message() }}
+
+	<div class="container-xl pt-5">
+
+		<div class="row justify-content-center">
+			<div class="col-12 col-md-8 col-lg-6">
+
+				<form action="{{ url_for('generate_link') }}" method="post" class="card card-md">
+
+					<div class="card-title">
+						{% if view_url %}
+							<h1 class="mb-3 pt-4 text-center">Revoke View Link</h1>
+						{% else %}
+                        	<h1 class="mb-3 pt-4 text-center">Generate View Link</h1>
+						
+						{% endif %}
+                    </div>
+					
+					<div class="card-body">
+						<div class="mb-3">
+							<div class="code-block">
+							  <button type="button" class="code-block-copy" data-bs-toggle="clipboard" data-bs-target="#code-block-basic" aria-label="Copy code">
+							    <svg xmlns="http://www.w3.org/2000/svg" class="icon clipboard-label" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+							      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							      <path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" />
+							      <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+							    </svg>
+							    <svg xmlns="http://www.w3.org/2000/svg" class="icon clipboard-feedback" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+							      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							      <path d="M5 12l5 5l10 -10" />
+							    </svg>
+							  </button>
+							  <pre id="code-block-basic"><code>{{ view_url }}</code></pre>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-footer mb-5 d-flex justify-content-center">
+						{% if view_url %}
+							<button class="btn btn-danger w-25" id="revoke-btn" type="button">Revoke Link</button>
+						{% else %}
+							<button class="btn btn-primary w-25" id="generate-btn" type="submit">Generate Link</button>
+						{% endif %}
+					</div>
+				</form>
+
+			</div>
+		</div>
+	</div>
+
+
+
+<!-- START REVOKE CONFIRMATION MODAL -->
+    <div class="modal" id="revoke-confirmation-modal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-status bg-danger"></div>
+                <div class="modal-body text-center py-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f42e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-alert-triangle"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" /></svg>
+                    <h3>Are you sure?</h3>
+                    <div class="text-secondary">Are you sure you want to revoke view link? This action cannot be undone.</div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col">
+                            <button class="btn w-100" type="button" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                        <div class="col">
+                            <form action="{{ url_for('revoke_link') }}" method="post">
+                                <button class="btn btn-danger w-100" type="submit" id="revoke-confirmation-btn">Revoke</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <!-- END REVOKE CONFIRMATION MODAL -->
+{% endblock %}
+
+
+{% block scripts %}
+	
+	<script>
+		
+		{% if view_url %}
+			
+			document.getElementById("revoke-btn").addEventListener("click", () => {
+
+				const revokeConfirmationModal = document.getElementById("revoke-confirmation-modal");
+				tabler.Modal.getOrCreateInstance(revokeConfirmationModal).show();
+			});
+
+		{% endif %}
+
+	</script>
+
+{% endblock %}

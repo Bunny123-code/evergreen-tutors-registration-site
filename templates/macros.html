@@ -1,0 +1,21 @@
+{% macro display_message() %}
+	{% with messages = get_flashed_messages(with_categories=true) %}
+		{% if messages %}
+			{% for category, message in messages %}
+				{% set alert_category = "info" %}
+				{% if category == "success" %}
+					{% set alert_category = "success" %}
+					{% set feedback_category = "valid" %}
+				{% elif category == "failure" %}
+					{% set alert_category = "danger" %}
+					{% set feedback_category = "invalid" %}
+				{% endif %}
+
+				<div class="container-xl alert alert-{{ alert_category }} alert-dismissible mb-3 pt-4 d-flex justify-content-center">
+                    <h2 class="alert-heading mb-2">{{ message }}</h2>
+                	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close"></button>
+                </div>
+			{% endfor %}
+		{% endif %}
+	{% endwith %}
+{% endmacro %}

@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+    Add Student
+{% endblock %}
+
+
+{% block styles %}
+    <style>
+        @media (max-width: 767px) {
+            button[type="submit"] {
+                width: 100%
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block page_pretitle %}
+    Edit
+{% endblock %}
+
+
+{% block page_title %}
+    ADD STUDENT
+{% endblock %}
+
+{% block navbtn %}
+    <a class="btn btn-primary" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
+        View Students
+    </a>
+{% endblock %}
+
+
+{% block logout_btn %}
+    <a class="btn btn-ghost-secondary btn-sm" href="{{ url_for('logout') }}">Logout</a>
+{% endblock %}
+
+{% block main %}
+    
+    {{ display_message() }}
+    
+    <div class="container-xl">
+
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <form method="post" id="add-form" action="/add" class="card" enctype="multipart/form-data">
+ 
+                    <div class="card-title">
+                        <h1 class="mb-3 pt-4 text-center">Add a student</h1>
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label required d-flex justify-content-center" for="student-photo-input">
+                                <span class="avatar avatar-xl avatar-rounded avatar-upload cursor-pointer bg-azure-lt" id="student-photo-preview">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon">
+                                      <path d="M12 5l0 14" />
+                                      <path d="M5 12l14 0" />
+                                    </svg>                               
+                                </span>
+                            </label>
+                            <input class="form-control d-none" type="file" id="student-photo-input" name="photo" accept=".png, .jpeg, .jpg">
+                            <div class="form-text d-flex justify-content-center">Upload student photo. Max file size 1MB</div>
+                            <div class="invalid-feedback message-box student-photo-message-box d-flex justify-content-center"></div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="student-name-input">Student Name</label>
+                            <input class="form-control" name="student-name" id="student-name-input" type="text" placeholder="Enter student name" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box student-name-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="father-name-input">Father Name</label>
+                            <input class="form-control" name="father-name" id="father-name-input" type="text" placeholder="Enter father name" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box father-name-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="cnic-number-input">CNIC Number</label>
+                            <input class="form-control" name="cnic-number" id="cnic-number-input" type="text" placeholder="Enter CNIC number" autocomplete="off" autofocus>
+                            <div class="form-text">Enter CNIC number without dashes</div>
+                            <div class="invalid-feedback message-box cnic-number-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="caste-input">Caste</label>
+                            <input class="form-control" name="caste" id="caste-input" type="text" placeholder="Enter student caste" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box caste-message-box"></div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="address-input">Address</label>
+                            <input class="form-control" name="address" id="address-input" type="text" placeholder="Enter student address" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box address-message-box"></div>
+                        </div>
+
+
+                        <div class="form-footer d-flex justify-content-center">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Add Student</button>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+
+    </div>
+            
+
+{% endblock %}
+
+
+
+{% block scripts %}
+
+    <script>
+        
+        // Handle photo upload
+        const photoInput = document.getElementById("student-photo-input");
+        const photoPreview = document.getElementById("student-photo-preview");
+        handlePhotoUpload(photoInput, photoPreview);
+
+        // Handle form submission
+        const addForm = document.getElementById("add-form");
+        handleFormSubmission(addForm);
+    
+    </script>
+{% endblock %}

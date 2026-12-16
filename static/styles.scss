@@ -1,0 +1,49 @@
+$mobile-dg-col-n: 2;
+$desktop-dg-col-n: 4;
+
+.logo-div {
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 50px;
+
+    h1 {
+        font-family: "Poppins", system-ui, sans-serif;
+        color: blue;
+        font-weight: 500;
+        font-size: 1.25rem;
+    }
+}
+
+form {
+    max-width: 40rem;
+}
+
+
+.datagrid.datagrid-responsive {
+    grid-template-columns: repeat(#{$desktop-dg-col-n}, minmax(0, 1fr));
+}
+
+.card {
+
+    padding-left: 20px;
+
+    .card-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .datagrid.datagrid-responsive {
+        grid-template-columns: repeat(#{$mobile-dg-col-n}, minmax(0, 1fr));
+    }
+
+    .card {
+        padding-left: 0;
+
+        .card-title{
+            font-size: 1.2rem;
+        }
+    }
+}

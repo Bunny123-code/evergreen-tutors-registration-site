@@ -1,0 +1,8 @@
+.env
+students.db
+uploads/
+flask_session/
+__pycache__/
+*.pyc
+.venv/
+venv/

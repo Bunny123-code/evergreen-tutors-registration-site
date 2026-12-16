@@ -1,0 +1,9 @@
+flask
+flask-session
+requests
+boto3
+python-dotenv
+werkzeug
+turso-serverless
+cloudinary
+gunicorn 

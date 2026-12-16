@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-bs-navbar="sticky">
+
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/css/tabler.min.css" integrity="sha384-+TS7OjqSlhcgzIIcweirDqFhRQGHKsiqpF30Bfmn7jOGD9YCklOK6/4sJVMvs0TS" crossorigin="anonymous" />
+        <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+
+        <title>{% block title %}{% endblock %}</title>
+
+        {% block styles %}{% endblock %}
+    </head>
+
+    <body>
+
+        <div class="page">
+
+            <!-- NAVBAR START -->
+            <header class="navbar">
+                <div class="container-xl">
+
+                    <!-- BRAND LOGO -->
+                    <h1 class="navbar-brand">
+                        <a href="." class="text-decoration-none d-flex align-items-center gap-2">
+                            <svg xmlns="http://w3.org/2000/svg" class="icon text-primary" width="28" height="28" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+                                <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+                            </svg>
+
+                            <span class="fw-bold text-success fs-3">Evergreen Tutors</span>
+                        </a>
+                    </h1>
+
+                    <div class="navbar-nav flex-row ms-auto">
+                        {% block generate_link_btn %}{% endblock %}
+
+                        {% block logout_btn %}{% endblock %}
+
+                    </div>
+                </div>
+            </header>
+            <!-- NAVBAR END -->
+
+
+            <div class="page-wrapper">
+
+                <!-- MAIN CONTENT START -->
+                <main id="content" class="d-flex flex-column flex-fill">
+
+                    <div class="page-header mb-5">
+
+                        <div class="container-xl">
+                            <div class="row align-items-center g-2">
+                                <div class="col">
+                                    <span class="page-pretitle">{% block page_pretitle %}{% endblock %}</span>
+                                    <h2 class="page-title">{% block page_title %}{% endblock %}</h2>
+                                </div>
+
+                                <div class="col-auto ms-auto">
+                                    {% block navbtn %}{% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-body">
+
+                        {% block main %}{% endblock %}
+                    </div>
+
+                </main>
+                <!-- MAIN CONTENT END -->
+
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/js/tabler.min.js" integrity="sha384-QiYZ8+jNbrCKKnkZUbs2z99Gu4lSrflNgYo3PvG1naxQR3XwWFubqmwMyAnGmaVk" crossorigin="anonymous"></script>
+
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        {% block scripts %}{% endblock %}
+    </body>
+</html>

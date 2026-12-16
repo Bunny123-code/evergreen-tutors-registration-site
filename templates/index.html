@@ -1,0 +1,360 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+
+    {% if session.get("admin_id") %}
+        Dashboard
+    {% else %}
+        Student List
+    {% endif %}
+
+{% endblock %}
+
+
+
+{% block page_pretitle %}
+    {% if session.get("admin_id") %}
+        Overview
+    {% else %}
+        View Students
+    {% endif %}
+{% endblock %}
+
+{% block page_title %}
+    {% if session.get("admin_id") %}
+        Dashboard
+    {% else %}
+        Student List
+    {% endif %}
+{% endblock %}
+
+
+{% block navbtn %}
+
+    {% if session.get("admin_id") %}
+        <a class="btn btn-primary" href="/add">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
+            Add Student
+        </a>
+    {% endif %}
+
+{% endblock %}
+
+{% block generate_link_btn %}
+    {% if session.get("admin_id") %}
+        <a class="btn btn-ghost-secondary btn-sm" href="{{ url_for('generate_link') }}">Generate View Link</a>
+    {% endif %}
+{% endblock %}
+
+{% block logout_btn %}
+    {% if session.get("admin_id") %}
+        <a class="btn btn-ghost-secondary btn-sm" href="{{ url_for('logout') }}">Logout</a>
+    {% endif %}
+{% endblock %}
+
+
+{% block main %}
+    
+    {{ display_message() }}
+
+    
+    <div class="container-xl">
+
+        <!-- SEARCH BAR START -->
+        <form method="get" id="search-form" class="mb-3 pt-4 mx-auto">
+            <div class="input-icon">
+                <span class="input-icon-addon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+                </span>
+
+                <input id="search-input" class="form-control form-control-lg shadow-sm" type="search" placeholder="Search students..." autocomplete="off">
+            </div>
+        </form>
+        <!-- SEARCH BAR END -->
+
+        <!-- STUDENT CARDS -->
+        <h1 class="mb-5 pt-4 text-center">Registered Students</h1>
+
+        <div class="row row-cards">
+
+            {% if students %}
+                {% for student in students %}
+                <!-- CARD START -->
+                    <div class="col-12">
+
+                        <div class="card student-card">
+
+                            <div class="card-body mb-3">
+                                
+                                {% if session.get("admin_id") %}
+                                    {% set photo_url = url_for('get_uploaded_photo', filename=student.photo_filename) %}
+                                {% else %}
+                                    {% set photo_url = url_for('view_photo', filename=student.photo_filename, token=token) %}
+                                {% endif %}
+
+                                <div class="d-flex flex-row align-items-center mb-5 gap-4">
+                                    <span class="avatar avatar-xl mb-3" style="background-image: url({{ photo_url }})"></span>
+                                    <h1 class="card-title searchable-content">{{ student.name }}</h1>
+                                </div>
+
+                                <div class="datagrid datagrid-responsive datagrid-cols-2 container">
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Father Name</div>
+                                        <div class="datagrid-content searchable-content">{{ student.father_name }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Caste</div>
+                                        <div class="datagrid-content searchable-content">{{ student.caste }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">CNIC</div>
+                                        <div class="datagrid-content searchable-content">{{ student.cnic_number }}</div>
+                                    </div>
+
+                                    <div class="datagrid-item">
+                                        <div class="datagrid-title">Address</div>
+                                        <div class="datagrid-content searchable-content">{{ student.address }}</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            {% if session.get("admin_id") %}
+                                <div class="card-footer d-flex gap-4">
+                                    <button type="button" class="btn ms-auto edit-btn" data-student-id="{{ student.id }}" data-student-name="{{ student.name }}" data-father-name="{{ student.father_name }}" data-cnic-number = "{{ student.cnic_number }}" data-caste = "{{ student.caste }}"data-address = "{{ student.address }}" data-photo-url = "{{ url_for('get_uploaded_photo', filename=student.photo_filename) }}"
+                                    >
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-edit"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415" /><path d="M16 5l3 3" /></svg>
+                                        Edit
+                                    </button>
+
+
+                                    <button type="button" class="btn btn-danger delete-btn" data-student-id="{{ student.id }}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                                        Delete
+                                    </button>
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                <!-- CARD END -->
+                {% endfor %}
+            {% endif %}
+
+        </div>
+    </div>
+
+{% if session.get("admin_id") %} 
+    <!-- START DELETE MODAL -->
+    <div class="modal" id="delete-confirmation-modal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-status bg-danger"></div>
+                <div class="modal-body text-center py-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f42e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-alert-triangle"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" /></svg>
+                    <h3>Are you sure?</h3>
+                    <div class="text-secondary">Do you really want to delete this student? This action cannot be undone</div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col">
+                            <button class="btn w-100" type="button" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                        <div class="col">
+                            <form action="/delete" method="post">
+                                <input type="hidden" name="delete-student-id" id="delete-student-id">
+                                <button class="btn btn-danger w-100" type="submit" id="delete-confirmation-btn">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END DELETE MODAL -->
+
+
+
+    <!-- START EDIT MODAL -->
+    <div class="modal" id="edit-modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Edit Student Information</h3>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal"></button>
+                </div>
+
+            
+                <div class="modal-body">
+
+                    <div class="mb-3 pt-2">
+                        <h3 class="text-secondary text-center">Edit the information you want to edit.</h3>    
+                    </div>
+
+                    <form action="/edit" method="post" id="edit-form">    
+
+                        <div class="mb-3">
+                            <label class="form-label d-flex justify-content-center" for="student-photo-input">
+                                <span class="avatar avatar-xl avatar-rounded cursor-pointer bg-azure-lt" id="edit-photo-preview">                               
+                                </span>
+                            </label>
+                            <input class="form-control d-none" type="file" id="student-photo-input" name="photo" accept=".png, .jpeg, .jpg">
+                            <div class="form-text d-flex justify-content-center">Optional: Change photo. Max file size 1MB</div>
+                            <div class="invalid-feedback message-box student-photo-message-box d-flex justify-content-center"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="student-name-input">Student Name</label>
+                            <input class="form-control" name="student-name" id="student-name-input" type="text" placeholder="Enter student name" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box student-name-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="father-name-input">Father Name</label>
+                            <input class="form-control" name="father-name" id="father-name-input" type="text" placeholder="Enter father name" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box father-name-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="cnic-number-input">CNIC Number</label>
+                            <input class="form-control" name="cnic-number" id="cnic-number-input" type="text" placeholder="Enter CNIC number" autocomplete="off" autofocus>
+                            <div class="form-text">Enter CNIC number without dashes</div>
+                            <div class="invalid-feedback message-box cnic-number-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="caste-input">Caste</label>
+                            <input class="form-control" name="caste" id="caste-input" type="text" placeholder="Enter student caste" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box caste-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="address-input">Address</label>
+                            <input class="form-control" name="address" id="address-input" type="text" placeholder="Enter student address" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box address-message-box"></div>
+                        </div>
+
+                    <div class="modal-footer">
+                        <button class="btn me-auto" type="button" data-bs-dismiss="modal">Cancel</button>
+                        <input type="hidden" name="edit-student-id" id="edit-student-id">
+                        <button class="btn btn-primary" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-edit"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415" /><path d="M16 5l3 3" /></svg>
+                            Edit Info
+                        </button>
+                    </div>
+                    
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- END EDIT MODAL -->
+{% endif %}
+{% endblock %}
+
+
+
+{% block scripts %}
+    <script>
+
+                // Handle search
+        const searchInput = document.getElementById("search-input");
+        
+        searchInput.addEventListener("input", (event) => {
+
+            const query = event.target.value.trim().toLowerCase();
+
+            const studentCards = document.querySelectorAll(".student-card");
+
+            
+
+            for (let card of studentCards){
+                const contents = card.querySelectorAll(".searchable-content");
+
+                let isMatch = false;
+                
+                for (let item of contents){
+
+                    if (item.textContent.trim().toLowerCase().includes(query)){
+                        isMatch = true;
+                        break;
+                    }
+                }   
+
+
+                if (isMatch){
+                    card.classList.remove("d-none");
+                }
+                else {
+                    card.classList.add("d-none");
+                }
+
+
+            }
+
+        });
+
+
+        {% if session.get("admin_id") %}
+            // Handle form submission
+            const editForm = document.getElementById("edit-form");
+            handleFormSubmission(editForm);
+
+
+            // Handle photo upload
+            const photoInput = document.getElementById("student-photo-input");
+            const photoPreview = document.getElementById("edit-photo-preview");
+            handlePhotoUpload(photoInput, photoPreview);
+
+
+
+            // Handle delete
+            const deleteButtons = document.querySelectorAll(".delete-btn");
+
+            for (const deleteBtn of deleteButtons) { 
+                deleteBtn.addEventListener("click", () => {
+                    
+                    const deleteConfirmationModalEl = document.getElementById("delete-confirmation-modal");
+                    const deleteStudentIdInputEl = document.getElementById("delete-student-id");
+
+                    deleteStudentIdInputEl.value = deleteBtn.dataset.studentId;
+                    tabler.Modal.getOrCreateInstance(deleteConfirmationModalEl).show();
+                })
+            }
+
+
+            // Handle edit
+            const editButtons = document.querySelectorAll(".edit-btn");
+
+            for (const editBtn of editButtons) {
+                editBtn.addEventListener("click", () => {
+                    const editModalEl = document.getElementById("edit-modal");
+
+                    // Set preview values
+                    document.getElementById("edit-photo-preview").style.backgroundImage = `url(${editBtn.dataset.photoUrl})`;
+                    document.getElementById("student-name-input").value = editBtn.dataset.studentName;
+                    document.getElementById("father-name-input").value = editBtn.dataset.fatherName;
+                    document.getElementById("cnic-number-input").value = editBtn.dataset.cnicNumber;
+                    document.getElementById("caste-input").value = editBtn.dataset.caste;
+                    document.getElementById("address-input").value = editBtn.dataset.address;
+
+                    // Set student id
+                    document.getElementById("edit-student-id").value = editBtn.dataset.studentId;
+
+                    tabler.Modal.getOrCreateInstance(editModalEl).show();
+                })
+            }
+        {% endif %}
+    </script>
+{% endblock %}

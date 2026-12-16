@@ -1,0 +1,130 @@
+{% extends "layout.html" %}
+
+{% block title %}
+	Test
+{% endblock %}
+
+
+{% block styles %}{% endblock %}
+
+{% block main %}
+
+	<form action="/" method="post" enctype="multipart/form-data">
+		<div class="container-xl d-flex justify-content-center align-items-center">
+			<div class="mb-3">
+				<label class="form-label" for="file-input">Upload File</label>
+				<input type="file" name="file" id="file-input" class="form-control" accept=".png, .pdf, .jpeg">
+			
+				<div class="dropzone-list mt-2" id="file-preview-list"></div>
+			</div>
+
+			<div class="form-footer mb-3">
+				<button class="btn btn-primary" type="submit" id="upload-btn">Upload</button>
+			</div>
+		</div>
+
+
+		
+	</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+	<script>
+
+		function formatFileSize(bytes){
+			if (bytes< 1024) return bytes + "B";
+			if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + "KB";
+			return (bytes / (1024 * 1024)).toFixed(2) + "MB";
+		}
+
+		
+		const fileInput = document.getElementById("file-input");
+		const uploadBtn = document.getElementById("upload-btn");
+		const filePreviewList = document.getElementById("file-preview-list");
+
+		fileInput.addEventListener("change", () => {
+			const file = fileInput.files[0];
+
+			if (!file) return;
+
+
+			
+			const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+
+			
+			let message;
+
+			if (!allowedTypes.includes(file.type)){
+				message = "File type must be PDF, JPEG, OR PNG";
+			} 
+			else if (file.size > 3 * 1024 * 1024){
+				message = "Max file size is 3MB";
+			} 
+			
+
+			fileInput.classList.toggle("is-invalid", Boolean(message));
+
+			const stateClass = message? "dropzone-item-error" : "dropzone-item-success";
+			const metaText = message? message: `${formatFileSize(file.size)} `;
+
+
+			filePreviewList.innerHTML = `
+				<div class="dropzone-item ${stateClass}">
+					<div class="dropzone-item-body">
+						<div class="dropzone-item-name">${file.name}</div>
+						<div class="dropzone-item-meta">${metaText}</div>
+
+						<button type="button" class="btn-close dropzone-item-remove" data-bs-dismss="dropzone-item" id="remove-file-btn" aria-label="Remove"></button>
+					</div>
+				</div>
+			`;
+
+			const removeBtn = document.getElementById("remove-file-btn");
+			removeBtn.addEventListener("click", () => {
+				fileInput.value = "";
+				filePreviewList.innerHTML = "";
+				fileInput.classList.remove("is-invalid");
+			});
+		});
+
+
+
+		uploadBtn.addEventListener("click", async (event) => {
+
+			event.preventDefault();
+
+			const file = fileInput.files[0];
+
+			if (!file || fileInput.classList.contains("is-invalid")) return;
+
+
+			const formData = new FormData();
+
+			formData.append("file", file);
+
+			const response = await fetch("/", {
+				method: "POST",
+				body: formData
+			});
+
+
+			const result = await response.json();
+
+			const card = document.querySelector(".dropzone-item");
+			const meta = document.querySelector(".dropzone-item-meta");
+
+
+			if (!response.ok) {
+    			fileInput.classList.add("is-invalid");
+    			card.className = "dropzone-item dropzone-item-error";
+    			meta.textContent = result.error || result.message;
+} 			else {
+			    card.className = "dropzone-item dropzone-item-success";
+			    meta.innerHTML = `${formatFileSize(file.size)} • ${result.message} • <a href="${result.view_url}" target="_blank">View File</a>`;
+}
+		});
+	</script>
+{% endblock %}
