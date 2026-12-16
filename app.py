@@ -1,6 +1,6 @@
 from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort
 from flask_session import Session
-from helpers import login_required, get_db, init_db,  get_unique_filename, validate_photo_file, validate_data, is_valid_view_token
+from helpers import DATA_DIR, login_required, get_db, init_db,  get_unique_filename, validate_photo_file, validate_data, is_valid_view_token
 import sqlite3, os, secrets
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -18,7 +18,7 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
 
 
-app.config["UPLOAD_FOLDER"] = "/app/data/uploads"
+app.config["UPLOAD_FOLDER"] = os.path.join(DATA_DIR, "uploads")
 
 
 # Configure session to use filesystem (instead of signed cookies)

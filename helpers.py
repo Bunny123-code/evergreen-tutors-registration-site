@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+DATA_DIR = os.environ.get("DATA_DIR", "/app/data")
+
 
 def login_required(f):
     """
@@ -33,7 +35,9 @@ def dict_factory(cursor, row):
 def get_db():
     
     # Connect database
-    db_path = os.path.join("/app/data", "students.db")
+    # Make sure the data directory exists (it is missing on a fresh deploy)
+    os.makedirs(DATA_DIR, exist_ok=True)
+    db_path = os.path.join(DATA_DIR, "students.db")
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
 
