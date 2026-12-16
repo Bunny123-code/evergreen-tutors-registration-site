@@ -33,7 +33,9 @@ def dict_factory(cursor, row):
 def get_db():
     
     # Connect database
-    db_path = os.path.join("/app/data", "students.db")
+    data_dir = os.environ.get("DATA_DIR", "/app/data")
+    os.makedirs(data_dir, exist_ok=True)
+    db_path = os.path.join(data_dir, "students.db")
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
 
