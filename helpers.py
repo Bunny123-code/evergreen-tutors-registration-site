@@ -10,6 +10,9 @@ load_dotenv()
 
 DATA_DIR = os.environ.get("DATA_DIR", "/app/data")
 
+# Public demo: no login required. Only set this on the demo service.
+DEMO_MODE = os.environ.get("DEMO_MODE") == "true"
+
 
 def login_required(f):
     """
@@ -20,7 +23,7 @@ def login_required(f):
 
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if session.get("admin_id") is None:
+        if not DEMO_MODE and session.get("admin_id") is None:
             return redirect(url_for("admin_login"))
         return f(*args, **kwargs)
 

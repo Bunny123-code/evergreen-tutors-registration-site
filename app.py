@@ -1,6 +1,6 @@
 from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort
 from flask_session import Session
-from helpers import DATA_DIR, login_required, get_db, init_db,  get_unique_filename, validate_photo_file, validate_data, is_valid_view_token
+from helpers import DATA_DIR, DEMO_MODE, login_required, get_db, init_db,  get_unique_filename, validate_photo_file, validate_data, is_valid_view_token
 import sqlite3, os, secrets
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -238,6 +238,10 @@ def edit():
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
+
+    # The demo has no login, so go straight to the dashboard
+    if DEMO_MODE:
+        return redirect(url_for("index"))
 
     # Forget any admin_id 
     session.clear()
