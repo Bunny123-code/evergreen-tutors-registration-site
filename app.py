@@ -31,6 +31,13 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_SESSION_KEY")
 Session(app)
 
 
+@app.before_request
+def demo_auto_login():
+    """On the demo, every visitor is signed in, so all admin controls show"""
+    if DEMO_MODE:
+        session["admin_id"] = "demo"
+
+
 @app.after_request
 def after_request(response):
     """Ensure responses aren't cached"""

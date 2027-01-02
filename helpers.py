@@ -23,7 +23,7 @@ def login_required(f):
 
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if not DEMO_MODE and session.get("admin_id") is None:
+        if session.get("admin_id") is None:
             return redirect(url_for("admin_login"))
         return f(*args, **kwargs)
 
